@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GlassVPN</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <!-- Title Bar -->
+    <div class="titlebar">
+      <div class="title">GlassVPN</div>
+      <div class="window-controls">
+        <button id="min-btn">─</button>
+        <button id="close-btn">✕</button>
+      </div>
+    </div>
+
+    <!-- Status Circle -->
+    <div class="status-section">
+      <div class="status-ring" id="status-ring">
+        <div class="status-inner">
+          <div class="status-text" id="status-text">Disconnected</div>
+          <div class="ip-text" id="ip-text">—</div>
+        </div>
+      </div>
+      <button class="connect-btn" id="connect-btn">Connect</button>
+    </div>
+
+    <!-- Current Server -->
+    <div class="current-server" id="current-server">
+      <span class="flag" id="current-flag">🌐</span>
+      <div>
+        <div class="server-name" id="server-name">Select a server</div>
+        <div class="server-location" id="server-location">No location selected</div>
+      </div>
+    </div>
+
+    <!-- Country List -->
+    <div class="server-list-container">
+      <input type="text" id="search" placeholder="Search country..." class="search-box">
+      <div class="server-list" id="server-list"></div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
