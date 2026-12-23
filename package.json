@@ -7,8 +7,7 @@
   "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win --x64",
-    "dist": "electron-builder --win --x64 --publish never"
+    "dist": "electron-builder --win portable --x64 --publish never"
   },
   "build": {
     "appId": "com.glassvpn.app",
@@ -17,29 +16,21 @@
       "output": "dist"
     },
     "files": [
-      "**/*",
-      "!dist/**/*",
-      "!.git/**/*",
-      "!.github/**/*",
-      "!node_modules/.cache/**/*"
+      "main.js",
+      "preload.js",
+      "index.html",
+      "styles.css",
+      "renderer.js",
+      "package.json"
     ],
     "win": {
       "target": [
         {
-          "target": "nsis",
+          "target": "portable",
           "arch": ["x64"]
         }
       ],
-      "artifactName": "GlassVPN-Setup-${version}.exe"
-    },
-    "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "createDesktopShortcut": true,
-      "createStartMenuShortcut": true,
-      "shortcutName": "GlassVPN",
-      "installerIcon": "icon.ico",
-      "uninstallerIcon": "icon.ico"
+      "artifactName": "GlassVPN-${version}.exe"
     }
   },
   "devDependencies": {
