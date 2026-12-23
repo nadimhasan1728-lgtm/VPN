@@ -1,38 +1,38 @@
-name: Build GlassVPN Windows
+name: Build GlassVPN
 
 on:
+  workflow_dispatch:
   push:
     tags:
       - 'v*'
-  workflow_dispatch:   # Manual trigger ও চালু রাখলাম
 
 jobs:
-  build-windows:
+  build:
     runs-on: windows-latest
 
     steps:
-      - name: Checkout code
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: 20
-          cache: 'npm'
+          node-version: '20'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm install
 
-      - name: Build Windows EXE
-        run: npx electron-builder --win --x64 --publish never
+      - name: Build Portable EXE
+        run: npm run dist
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: Upload EXE Artifact
+      - name: List dist folder
+        run: dir dist
+
+      - name: Upload EXE
         uses: actions/upload-artifact@v4
         with:
-          name: GlassVPN-Windows-Installer
-          path: |
-            dist/*.exe
-            dist/*Setup*.exe
+          name: GlassVPN-Portable
+          path: dist/*.exe
           if-no-files-found: error
