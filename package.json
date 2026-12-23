@@ -3,25 +3,47 @@
   "version": "1.0.0",
   "description": "Glassmorphism VPN Client for Windows",
   "main": "main.js",
+  "author": "Nono",
+  "license": "MIT",
   "scripts": {
     "start": "electron .",
-    "build": "electron-builder --win",
-    "dist": "electron-builder --win --publish never"
+    "build": "electron-builder --win --x64",
+    "dist": "electron-builder --win --x64 --publish never"
   },
   "build": {
     "appId": "com.glassvpn.app",
     "productName": "GlassVPN",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!dist/**/*",
+      "!.git/**/*",
+      "!.github/**/*",
+      "!node_modules/.cache/**/*"
+    ],
     "win": {
-      "target": ["nsis"],
-      "icon": "icon.ico"
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "artifactName": "GlassVPN-Setup-${version}.exe"
     },
     "nsis": {
       "oneClick": false,
-      "allowToChangeInstallationDirectory": true
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "GlassVPN",
+      "installerIcon": "icon.ico",
+      "uninstallerIcon": "icon.ico"
     }
   },
   "devDependencies": {
-    "electron": "^28.0.0",
-    "electron-builder": "^24.9.1"
+    "electron": "^28.3.3",
+    "electron-builder": "^24.13.3"
   }
 }
